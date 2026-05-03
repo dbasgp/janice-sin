@@ -125,22 +125,22 @@ figcaption {
 /* --- Hero (scroll-shrink logo) --- */
 .hero {
   position: relative;
-  height: 75vh;     /* short spacer — collections appear right after the shrink */
+  height: 105vh;    /* spacer — adds breathing room before collections */
 }
 .hero-logo {
   position: fixed;
   top: 50%;
   left: 50%;
-  width: var(--logo-size, 85vmin);
+  width: var(--logo-size, 68vmin);
   max-width: none;
   height: auto;
   display: block;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, calc(-50% + var(--logo-y, 0vh)));
   transform-origin: center;
   opacity: var(--logo-opacity, 1);
   z-index: 5;
   pointer-events: none;
-  will-change: width, opacity;
+  will-change: width, opacity, transform;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-logo { transition: none; }

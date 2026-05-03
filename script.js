@@ -48,10 +48,11 @@ if (!reduced) {
 const hero = document.querySelector('.hero');
 const heroLogo = document.querySelector('.hero-logo');
 if (hero && heroLogo) {
-  const START = 85;            // vmin — initial size
-  const END   = 28;            // vmin — ~1/3 of START
-  const SHRINK_VH = 50;        // vh of scroll for full shrink
-  const FADE_VH   = 18;        // vh of scroll over which the small logo fades out
+  const START = 68;            // vmin — initial size (20% smaller than before)
+  const END   = 22;            // vmin — ~1/3 of START
+  const SHRINK_VH = 55;        // vh of scroll for full shrink
+  const FADE_VH   = 22;        // vh of scroll over which the small logo fades out
+  const RISE_VH   = 24;        // vh — how far the logo drifts upward across shrink + fade
   let ticking = false;
   const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
 
@@ -60,20 +61,26 @@ if (hero && heroLogo) {
     const y = window.scrollY;
     const shrinkPx = vh * SHRINK_VH / 100;
     const fadePx   = vh * FADE_VH / 100;
+    const totalPx  = shrinkPx + fadePx;
 
     // shrink phase
     const sp = Math.max(0, Math.min(1, y / shrinkPx));
     const size = START + (END - START) * easeOutCubic(sp);
 
+    // upward drift across the entire shrink + fade window
+    const rp = Math.max(0, Math.min(1, y / totalPx));
+    const ty = -RISE_VH * rp;  // vh, negative = up
+
     // fade phase (after shrink completes)
     const fadeStart = shrinkPx;
-    const fadeEnd   = shrinkPx + fadePx;
+    const fadeEnd   = totalPx;
     let opacity = 1;
     if (y > fadeStart) {
       opacity = 1 - Math.max(0, Math.min(1, (y - fadeStart) / (fadeEnd - fadeStart)));
     }
 
     heroLogo.style.setProperty('--logo-size', size.toFixed(2) + 'vmin');
+    heroLogo.style.setProperty('--logo-y', ty.toFixed(2) + 'vh');
     heroLogo.style.setProperty('--logo-opacity', opacity.toFixed(3));
     heroLogo.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
     ticking = false;
