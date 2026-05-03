@@ -10,11 +10,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
+<link rel="icon" type="image/png" href="images/logo.png" />
 </head>
 <body>
 
+<!-- Slow drifting organic shapes — purely decorative, behind everything -->
+<div class="ambient" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <span class="blob blob-4"></span>
+</div>
+
 <header class="site-header">
-  <a class="brand" href="#top">Janice&nbsp;Sin</a>
+  <a class="brand" href="#top">
+    <img src="images/logo.png" alt="" class="brand-mark" />
+    <span class="brand-text">Janice&nbsp;Sin</span>
+  </a>
   <nav class="nav">
     <a href="#leaf-wave">Leaf · Wave</a>
     <a href="#never-quit">Never Quit</a>
@@ -27,6 +39,7 @@
 <main id="top">
 
 <section class="intro">
+  <img src="images/logo.png" alt="" class="intro-mark" />
   <p class="kicker">Studio · Wearable Sculpture</p>
   <h1>A small body of work that asks<br/>the wearer to look twice.</h1>
   <p class="lede">Three pieces, each shaped around a moment from the maker's own life — a quiet weight on the lapel, a bird breaking from its shell, an eye that meets your own.</p>
@@ -40,7 +53,7 @@
     <p class="work-meta">Detachable brooch &amp; tabletop object · Silver</p>
   </header>
 
-  <figure class="full">
+  <figure class="full" data-parallax>
     <img src="images/leaf-wave-hero.jpg" alt="A silver sculpture showing a leaf curling into the form of a wave." loading="eager" />
   </figure>
 
@@ -83,7 +96,7 @@
     <p class="work-meta">Four brooches in a ceramic vessel · Silver, glazed stoneware</p>
   </header>
 
-  <figure class="full">
+  <figure class="full" data-parallax>
     <img src="images/never-quit-hero.jpg" alt="A glazed ceramic shell holding several silver bird forms in flight." loading="lazy" />
   </figure>
 
@@ -129,7 +142,7 @@
     <p class="work-meta">2-in-1 brooch · Ear cuffs · Earrings · Ring</p>
   </header>
 
-  <figure class="full">
+  <figure class="full" data-parallax>
     <img src="images/stalker-hero.jpg" alt="A small silver brooch shaped as an eye, set on black fabric." loading="lazy" />
   </figure>
 

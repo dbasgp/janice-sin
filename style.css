@@ -23,22 +23,94 @@ figcaption {
   font-style: italic;
 }
 
+/* --- Ambient background — slow drifting organic shapes --- */
+.ambient {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .55;
+  will-change: transform;
+}
+.blob-1 {
+  width: 46vw; height: 46vw;
+  left: -10vw; top: -8vw;
+  background: radial-gradient(circle at 30% 30%, #f0e5d6 0%, rgba(240,229,214,0) 70%);
+  animation: drift1 38s ease-in-out infinite alternate;
+}
+.blob-2 {
+  width: 52vw; height: 52vw;
+  right: -14vw; top: 18vh;
+  background: radial-gradient(circle at 60% 40%, #e8e3d7 0%, rgba(232,227,215,0) 70%);
+  animation: drift2 46s ease-in-out infinite alternate;
+}
+.blob-3 {
+  width: 38vw; height: 38vw;
+  left: 22vw; top: 70vh;
+  background: radial-gradient(circle at 50% 50%, #ece1d0 0%, rgba(236,225,208,0) 70%);
+  animation: drift3 52s ease-in-out infinite alternate;
+}
+.blob-4 {
+  width: 44vw; height: 44vw;
+  right: 8vw; bottom: -12vw;
+  background: radial-gradient(circle at 40% 60%, #ddd6c5 0%, rgba(221,214,197,0) 70%);
+  animation: drift4 60s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(8vw, 6vh) scale(1.12); }
+}
+@keyframes drift2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-6vw, 4vh) scale(1.08); }
+}
+@keyframes drift3 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5vw, -8vh) scale(.92); }
+}
+@keyframes drift4 {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-7vw, -5vh) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none !important; }
+}
+
+/* keep content above ambient layer */
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+
 /* --- Header --- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px 40px;
-  background: rgba(246, 244, 239, .92);
-  backdrop-filter: saturate(140%) blur(8px);
-  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  padding: 18px 40px;
+  background: rgba(246, 244, 239, .82);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid rgba(0,0,0,.06);
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   letter-spacing: .04em;
   font-weight: 500;
 }
+.brand-mark {
+  width: 36px; height: 36px;
+  display: block;
+  object-fit: contain;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.brand:hover .brand-mark { transform: rotate(-8deg) scale(1.06); }
 .nav { display: flex; gap: 28px; }
 .nav a {
   font-size: 13px;
@@ -51,9 +123,25 @@ figcaption {
 
 /* --- Intro --- */
 .intro {
+  position: relative;
   max-width: 1100px;
   margin: 0 auto;
   padding: 140px 40px 120px;
+}
+.intro-mark {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 0 0 56px;
+  opacity: .85;
+  animation: float-mark 9s ease-in-out infinite alternate;
+}
+@keyframes float-mark {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-mark { animation: none; }
 }
 .kicker {
   font-size: 12px;
@@ -122,10 +210,18 @@ figcaption {
   margin: 0 auto;
   max-width: 1500px;
   padding: 0 40px;
+  overflow: hidden;
 }
 .full img {
   width: 100%;
   border-radius: 2px;
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.full:hover img { transform: scale(1.015); }
+.full[data-parallax] img {
+  transform: translateY(var(--py, 0));
+  transition: none;
 }
 .full.pale { background: transparent; }
 .full figcaption { text-align: center; margin-top: 16px; }
@@ -191,9 +287,20 @@ figcaption {
 
 /* --- Hey Stalker dark section --- */
 .work.dark {
+  position: relative;
   background: #0e0e0d;
   color: #ece8df;
+  isolation: isolate;
 }
+.work.dark::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(60% 40% at 70% 20%, rgba(170,150,110,.08) 0%, rgba(0,0,0,0) 70%),
+              radial-gradient(40% 30% at 20% 80%, rgba(180,160,120,.07) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.work.dark > * { position: relative; z-index: 1; }
 .work.dark .work-no { color: #6f6c61; }
 .work.dark .work-head h2 { color: #ece8df; }
 .work.dark .work-meta { color: #a39f93; }
