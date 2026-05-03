@@ -1,0 +1,33 @@
+{
+  "name": "Janice Sin",
+  "domains": ["janicesin.com"],
+  "default_locale": "en",
+  "locales": ["en"],
+  "focus": "Artist portfolio · wearable sculpture and small objects in silver and ceramic",
+  "discipline": "Jewellery / object",
+  "based_in": "Hong Kong",
+  "works": [
+    {
+      "title": "Leaf . Wave",
+      "year": null,
+      "materials": ["silver"],
+      "form": "Detachable brooch / tabletop object"
+    },
+    {
+      "title": "Never quit on a bad day",
+      "year": null,
+      "materials": ["silver", "glazed stoneware"],
+      "form": "Four brooches in a ceramic vessel"
+    },
+    {
+      "title": "Hey Stalker",
+      "year": null,
+      "materials": ["silver", "gold-plated silver"],
+      "form": "2-in-1 brooch · ear cuffs · earrings · ring"
+    }
+  ],
+  "contacts": {
+    "email": "jsin@janicesin.com"
+  },
+  "notes": "Source imagery extracted from artist's PDF portfolio (all.pdf). Bio section is placeholder — client to supply real text."
+}
