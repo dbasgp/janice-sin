@@ -123,6 +123,7 @@ figcaption {
 .nav a:hover { color: #1c1b18; }
 
 /* --- Hero (scroll-shrink logo) --- */
+.hero-h1 { margin: 0; font: inherit; }
 .hero {
   position: relative;
   height: 105vh;    /* spacer — adds breathing room before collections */
@@ -186,7 +187,7 @@ figcaption {
   font-size: 12px;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: #8a877d;
+  color: #716e66;
   flex-shrink: 0;
 }
 .collection-title {
@@ -246,7 +247,7 @@ figcaption {
   font-size: 11px;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: #8a877d;
+  color: #716e66;
   margin-bottom: 14px;
 }
 .next-title {
@@ -298,9 +299,10 @@ figcaption {
   font-size: 12px;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: #8a877d;
+  color: #716e66;
   margin: 0 0 24px;
 }
+.work-head h1,
 .work-head h2 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
@@ -309,6 +311,7 @@ figcaption {
   margin: 0 0 28px;
   letter-spacing: -.01em;
 }
+.work-head h1 .dot,
 .work-head h2 .dot {
   display: inline-block;
   margin: 0 .25em;
@@ -420,6 +423,7 @@ figcaption {
 }
 .work.dark > * { position: relative; z-index: 1; }
 .work.dark .work-no { color: #6f6c61; }
+.work.dark .work-head h1,
 .work.dark .work-head h2 { color: #ece8df; }
 .work.dark .work-meta { color: #a39f93; }
 .work.dark .pull { color: #d8d3c5; }
@@ -520,7 +524,7 @@ figcaption {
   text-align: center;
   font-size: 12px;
   letter-spacing: .04em;
-  color: #8a877d;
+  color: #716e66;
 }
 
 /* --- Reveal on scroll --- */
